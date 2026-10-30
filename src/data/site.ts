@@ -332,7 +332,7 @@ export const MINISTRIES_LIST = [
   {
     title: 'Prayer Shawl Ministry',
     body: "Prayer Shawls are made to be a reminder of God's love. It is a gift for every occasion: joyful or sorrowful; at the start of life and at the end of life; in sickness or grief; and on special occasions. Who can have one? Anyone. Know that the knitter prayed while knitting it. A donated shawl has a prayer said over it while all present lay on hands. How can I get one? Ask a Deacon, as this ministry is part of their mission activities. You can also find some hanging in the narthex of the church. If you take one from there, please sign the sheet letting us know who received the shawl and who took one. A card and a gift bag can be provided on request. Want to make a shawl and donate it? Generally our shawls are rectangular, and 15 inches by 55 inches is a minimum size. Donations of shawls, yarn and craft store gift cards are gratefully accepted. Don't knit? We can teach you. One of our members is a great teacher and she has the patience of Job. There are other things you can do too. Do you crochet? Make Prayer Patches. Do you quilt? Make a lap robe. Are you a scrapper? Make gift cards and decorate gift bags. Or pick up shawls that are being donated or deliver yarn to our shut-in knitters. More questions? Contact Karla Ritter at 914-213-8473. Our next meeting is November 22, 2026 here at the church.",
-    image: '/images/congregation-2026.jpg',
+    image: '/images/prayer-shawl-ministry.png',
     align: 'right',
   },
 ];

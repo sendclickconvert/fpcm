@@ -1,0 +1,1 @@
+- [Church schedules and editorial copy](church-editorial.md) — Sunday times and verbatim handling of supplied newsletter text.

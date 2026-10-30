@@ -13,4 +13,4 @@ Keep Cynthia's supplied newsletter text word for word, including her wording and
 
 **Why:** The user explicitly required verbatim publication of the supplied newsletter copy.
 
-**How to apply:** Change presentation and Markdown formatting only; compare the rendered text with the source rather than silently correcting spelling or grammar.
+**How to apply:** Change presentation and Markdown formatting only; compare the rendered text with the source rather than silently correcting spelling or grammar. Exclude notes addressed to the agent (such as “Text copied word for word…”); the user clarified these are not newsletter content.

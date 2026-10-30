@@ -2,8 +2,6 @@
 First Presbyterian Church of Montgomery, NY
 137 Clinton Street, Montgomery, NY 12549 | Phone: 845-457-5383 | Email: fpcmont137@frontier.net | Website: fpcmontgomery.org
 
-(Text copied word for word from Cynthia Nokland's Word file "Springboard November '26". Keep it as written, including her wording and punctuation. Do not rewrite or correct it.)
-
 ## November Calendar
 - Nov. 1 – Sunday School 10:15 am. Worship - Holy Communion 11:30. Deacons’ Meeting and Stewardship & Budget Meeting.
 - Nov. 5 – Choir Rehearsal 7:00 pm

@@ -30,6 +30,11 @@ waitForPort = 5000
 [workflows.workflow.metadata]
 outputType = "webview"
 
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "run", "start"]
+build = ["npm", "run", "build"]
+
 [[ports]]
 localPort = 5000
 externalPort = 80
@@ -69,8 +74,3 @@ externalPort = 6800
 [[ports]]
 localPort = 6000
 externalPort = 6000
-
-[deployment]
-deploymentTarget = "autoscale"
-run = ["npm", "run", "start"]
-build = ["npm", "run", "build"]

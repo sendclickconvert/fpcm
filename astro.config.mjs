@@ -9,7 +9,8 @@ import node from '@astrojs/node';
 export default defineConfig({
   site: 'https://fpcmontgomery.org',
   output: 'hybrid',
-  trailingSlash: 'never',
+  // Accept both URL forms for SSR pages as well as prerendered pages.
+  trailingSlash: 'ignore',
   adapter: node({ mode: 'middleware' }),
   vite: {
     server: {

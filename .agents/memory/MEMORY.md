@@ -1,1 +1,2 @@
 - [Church schedules and editorial copy](church-editorial.md) — Sunday times and verbatim handling of supplied newsletter text.
+- [Hybrid page URL compatibility](hybrid-routing.md) — test both slash forms on the production server when converting static pages to SSR.

@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import GetNotified from '../components/GetNotified.astro';
 import { CHURCH } from '../data/site';
-import source from '../data/newsletter-november-2026.md?raw';
+import source from '../data/newsletter-december-2026.md?raw';
 
-const title = `Springboard — November 2026 | ${CHURCH.name}`;
-const description = 'The November 2026 Springboard newsletter from First Presbyterian Church of Montgomery: calendar, Pastor’s Letter, church news, and ministries.';
+const title = `Springboard — December 2026 | ${CHURCH.name}`;
+const description = 'The December 2026 Springboard newsletter from First Presbyterian Church of Montgomery: Advent calendar, Pastor’s Letter, church news, and ministries.';
 
 // Keep the supplied copy verbatim; only convert its Markdown formatting to HTML.
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -24,12 +24,12 @@ const section = (heading: string) => {
 };
 const [issueTitle, ...introLines] = introduction.split('\n');
 const mission = section('Mission').body.split('\n');
-const calendar = section('November Calendar').body.split('\n').map(line => line.replace(/^- /, ''));
+const calendar = section('December Calendar').body.split('\n').map(line => line.replace(/^- /, ''));
 const pastor = section('Pastor’s Letter');
 const committees = section('Session Committee Highlights');
 const fellowship = section('Fun & Fellowship');
 const pantry = section('Food Pantry');
-const shawls = section('Prayer Shawl Ministry');
+const missionMoment = section('Mission Moment: Time, Talents, and Treasure');
 ---
 
 <BaseLayout title={title} description={description}>
@@ -38,10 +38,11 @@ const shawls = section('Prayer Shawl Ministry');
     <section class="bg-cream py-16 md:py-24">
       <div class="max-w-4xl mx-auto px-6 lg:px-8">
         <div class="text-center mb-12">
-          <p class="eyebrow-crimson mb-2">November 2026 Newsletter</p>
+          <p class="eyebrow-crimson mb-2">December 2026 Newsletter</p>
           <h1 class="display-xl mb-4">{issueTitle.replace(/^# /, '')}</h1>
           <div class="prose-newsletter" set:html={paragraphs(introLines.join('\n'))} />
           <nav aria-label="Previous newsletter issues" class="flex flex-wrap justify-center gap-5 mt-5 font-mono text-sm text-crimson">
+            <a href="/newsletter-november-2026" class="hover:underline">November 2026 →</a>
             <a href="/newsletter-october-2026" class="hover:underline">October 2026 →</a>
             <a href="/newsletter-september-2026" class="hover:underline">September 2026 →</a>
           </nav>
@@ -70,7 +71,7 @@ const shawls = section('Prayer Shawl Ministry');
     <section class="triangle-pattern py-16 md:py-24">
       <div class="max-w-container mx-auto px-6 lg:px-8">
         <p class="eyebrow-crimson mb-2">Church News</p>
-        <h2 class="display-xl mb-10">November at First Presbyterian</h2>
+        <h2 class="display-xl mb-10">December at First Presbyterian</h2>
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
           <article id="fun-fellowship" class="bg-white p-7 md:p-8 shadow-sm border-t-4 border-crimson prose-newsletter">
             <h3 class="display-md text-navy mb-4">{fellowship.heading}</h3>
@@ -84,12 +85,12 @@ const shawls = section('Prayer Shawl Ministry');
       </div>
     </section>
 
-    <section id="november-calendar" class="bg-navy text-white py-16 md:py-24">
+    <section id="december-calendar" class="bg-navy text-white py-16 md:py-24">
       <div class="max-w-4xl mx-auto px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p class="eyebrow-light text-white/70 mb-2">Mark Your Calendar</p>
-            <h2 class="display-xl text-white">{section('November Calendar').heading}</h2>
+            <h2 class="display-xl text-white">{section('December Calendar').heading}</h2>
           </div>
           <a href="/events" class="font-mono text-xs uppercase tracking-wider text-white/75 hover:text-white">All events →</a>
         </div>
@@ -106,9 +107,9 @@ const shawls = section('Prayer Shawl Ministry');
           <h2 class="display-lg mb-4">{pantry.heading}</h2>
           <div set:html={paragraphs(pantry.body)} />
         </article>
-        <article id="prayer-shawl-ministry" class="bg-cream p-7 md:p-8 self-start prose-newsletter">
-          <h2 class="display-lg mb-4">{shawls.heading}</h2>
-          <div set:html={paragraphs(shawls.body)} />
+        <article id="mission-moment" class="bg-cream p-7 md:p-8 self-start prose-newsletter">
+          <h2 class="display-lg mb-4">{missionMoment.heading}</h2>
+          <div set:html={paragraphs(missionMoment.body)} />
         </article>
       </div>
     </section>

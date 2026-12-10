@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import GetNotified from '../components/GetNotified.astro';
+import { CHURCH } from '../data/site';
+import source from '../data/newsletter-november-2026.md?raw';
+
+const title = `Springboard — November 2026 | ${CHURCH.name}`;
+const description = 'The November 2026 Springboard newsletter from First Presbyterian Church of Montgomery: calendar, Pastor’s Letter, church news, and ministries.';
+
+// Keep the supplied copy verbatim; only convert its Markdown formatting to HTML.
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (text: string) => escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const paragraphs = (text: string) => text.trim().split(/\n\s*\n/).map(block => `<p>${inline(block).replace(/\n/g, '<br />')}</p>`).join('\n');
+const [introduction, ...parts] = source.trim().split(/\r?\n## /);
+const sections = parts.map(part => {
+  const [heading, ...lines] = part.split('\n');
+  return { heading, body: lines.join('\n').trim() };
+});
+const section = (heading: string) => {
+  const found = sections.find(item => item.heading === heading);
+  if (!found) throw new Error(`Newsletter section missing: ${heading}`);
+  return found;
+};
+const [issueTitle, ...introLines] = introduction.split('\n');
+const mission = section('Mission').body.split('\n');
+const calendar = section('November Calendar').body.split('\n').map(line => line.replace(/^- /, ''));
+const pastor = section('Pastor’s Letter');
+const committees = section('Session Committee Highlights');
+const fellowship = section('Fun & Fellowship');
+const pantry = section('Food Pantry');
+const shawls = section('Prayer Shawl Ministry');
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHero title="Springboard" image="/images/bg-1-scaled.jpg" size="lg" />
+  <main>
+    <section class="bg-cream py-16 md:py-24">
+      <div class="max-w-4xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="eyebrow-crimson mb-2">November 2026 Newsletter</p>
+          <h1 class="display-xl mb-4">{issueTitle.replace(/^# /, '')}</h1>
+          <div class="prose-newsletter" set:html={paragraphs(introLines.join('\n'))} />
+          <nav aria-label="Previous newsletter issues" class="flex flex-wrap justify-center gap-5 mt-5 font-mono text-sm text-crimson">
+            <a href="/newsletter" class="hover:underline">Latest issue: December 2026 →</a>
+            <a href="/newsletter-october-2026" class="hover:underline">October 2026 →</a>
+            <a href="/newsletter-september-2026" class="hover:underline">September 2026 →</a>
+          </nav>
+        </div>
+        <h2 class="eyebrow-navy mb-4">{section('Mission').heading}</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          {mission.slice(0, 2).map((text, index) => (
+            <div class:list={['bg-white p-7 md:p-8 shadow-sm border-t-4 prose-newsletter', index === 0 ? 'border-crimson' : 'border-navy']}>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="bg-navy text-white p-7 md:p-8 mt-6">
+          <p class="font-mono text-[0.9rem] leading-relaxed text-white/85">{mission[2]}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pastors-letter" class="bg-white py-16 md:py-24">
+      <div class="max-w-3xl mx-auto px-6 lg:px-8 prose-newsletter">
+        <h2 class="display-lg mb-6">{pastor.heading}</h2>
+        <div set:html={paragraphs(pastor.body)} />
+      </div>
+    </section>
+
+    <section class="triangle-pattern py-16 md:py-24">
+      <div class="max-w-container mx-auto px-6 lg:px-8">
+        <p class="eyebrow-crimson mb-2">Church News</p>
+        <h2 class="display-xl mb-10">November at First Presbyterian</h2>
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <article id="fun-fellowship" class="bg-white p-7 md:p-8 shadow-sm border-t-4 border-crimson prose-newsletter">
+            <h3 class="display-md text-navy mb-4">{fellowship.heading}</h3>
+            <div set:html={paragraphs(fellowship.body)} />
+          </article>
+          <article id="session-committees" class="bg-white p-7 md:p-8 shadow-sm prose-newsletter">
+            <h3 class="display-md text-navy mb-4">{committees.heading}</h3>
+            <div set:html={paragraphs(committees.body)} />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="november-calendar" class="bg-navy text-white py-16 md:py-24">
+      <div class="max-w-4xl mx-auto px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="eyebrow-light text-white/70 mb-2">Mark Your Calendar</p>
+            <h2 class="display-xl text-white">{section('November Calendar').heading}</h2>
+          </div>
+          <a href="/events" class="font-mono text-xs uppercase tracking-wider text-white/75 hover:text-white">All events →</a>
+        </div>
+        <div class="divide-y divide-white/15 border-y border-white/15">
+          {calendar.map(item => <p class="font-mono text-sm leading-relaxed text-white/85 py-4">{item}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-24">
+      <div class="max-w-container mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-8 lg:gap-12">
+        <article id="food-pantry" class="prose-newsletter">
+          <p class="eyebrow-crimson mb-2">Community Outreach</p>
+          <h2 class="display-lg mb-4">{pantry.heading}</h2>
+          <div set:html={paragraphs(pantry.body)} />
+        </article>
+        <article id="prayer-shawl-ministry" class="bg-cream p-7 md:p-8 self-start prose-newsletter">
+          <h2 class="display-lg mb-4">{shawls.heading}</h2>
+          <div set:html={paragraphs(shawls.body)} />
+        </article>
+      </div>
+    </section>
+  </main>
+  <GetNotified />
+  <style>
+    .prose-newsletter { color: #596174; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.9rem; line-height: 1.8; overflow-wrap: anywhere; }
+    .prose-newsletter :global(p) { margin-bottom: 1.25rem; }
+    .prose-newsletter :global(a) { color: #af2333; text-decoration: underline; }
+    @media print {
+      :global(header), :global(footer), :global(#announcement-bar) { display: none !important; }
+      main, section { background: white !important; color: black !important; }
+      .text-white, .text-white\/70, .text-white\/75, .text-white\/85 { color: black !important; }
+    }
+  </style>
+</BaseLayout>
